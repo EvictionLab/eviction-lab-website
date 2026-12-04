@@ -15,3 +15,14 @@
   for = "/uploads/*.csv" # for all CSV files in /uploads:
   [headers.values]
     Cache-Control = "no-cache" # prevent caching
+
+# Security baseline (Hyperobjekt security verification protocol)
+# form-action allows the newsletter (Mailchimp) and get-the-data (AWS API Gateway) form posts.
+[[headers]]
+  for = "/*"
+  [headers.values]
+    Content-Security-Policy = "base-uri 'self'; form-action 'self' https://evictionlab.us16.list-manage.com https://evrdhdxdjb.execute-api.us-east-1.amazonaws.com; frame-ancestors 'self'; object-src 'none'"
+    Permissions-Policy = "camera=(), geolocation=(), microphone=(), payment=(), usb=()"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    X-Content-Type-Options = "nosniff"
+    X-Frame-Options = "SAMEORIGIN"

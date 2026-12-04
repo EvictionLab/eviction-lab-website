@@ -1,0 +1,32 @@
+name: Project Health
+
+on:
+  pull_request:
+    types: [opened, reopened, ready_for_review]
+  workflow_dispatch:
+    inputs:
+      target_url:
+        description: Deploy preview base URL to scan with OWASP ZAP baseline
+        required: true
+        type: string
+
+permissions:
+  actions: read
+  contents: read
+  deployments: read
+  issues: write
+  pull-requests: write
+  statuses: read
+
+concurrency:
+  group: project-health-${{ github.event_name == 'pull_request' && github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  project-health:
+    if: github.event_name != 'pull_request' || github.event.pull_request.draft == false
+    uses: Hyperobjekt/actions/.github/workflows/project-health.yml@v1
+    with:
+      target_url: ${{ github.event_name == 'workflow_dispatch' && inputs.target_url || '' }}
+      spider_minutes: ${{ vars.ZAP_SPIDER_MINUTES || '1' }}
+    secrets: inherit
