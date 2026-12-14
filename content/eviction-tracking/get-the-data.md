@@ -42,13 +42,13 @@ data:
     siteid: 0
     years: —
     geo: Census Tract / ZIP Code
-    file: https://eviction-lab-data-downloads.s3.amazonaws.com/ets/all_sites_weekly_2020_2021.csv
+    file: https://eviction-lab-data-downloads.s3.amazonaws.com/ets/all_sites_weekly.csv
     monthfile: /uploads/all_sites_monthly.csv
   - site: All States
     siteid: 0
     years: —
     geo: Census Tract / ZIP Code
-    file: https://eviction-lab-data-downloads.s3.amazonaws.com/ets/allstates_weekly_2020_2021.csv
+    file: https://eviction-lab-data-downloads.s3.amazonaws.com/ets/allstates_weekly.csv
     monthfile: /uploads/allstates_monthly.csv
   - site: Albuquerque
     siteid: 35001
