@@ -1,4 +1,4 @@
 group,month,month_last_day,month_filings,avg_filings,month_diff,month_filings_imputed,baseline_share
-White,11/2025,,0,0,,,
-Black,11/2025,,0,0,,,
-Other,11/2025,,0,0,,,
+White,12/2025,,2495,1873.5,1.33173205230851,,
+Black,12/2025,,3513,3894.5,0.902041340351778,,
+Other,12/2025,,1898,1737,1.09268854346575,,
